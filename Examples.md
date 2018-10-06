@@ -57,3 +57,35 @@ get_cat_handler = provider.get(GetCatRequestHandler)
 assert isinstance(get_cat_handler, GetCatRequestHandler)
 assert isinstance(get_cat_handler.repo, InMemoryCatsRepository)
 ```
+
+# Type resolution by parameter names
+In this example, type resolution happens by parameter name, when requiring `Foo` service, a new one is instantiated passing the configured singleton of `Settings` to its constructor.
+
+```python
+
+class Foo:
+
+    def __init__(self, settings):
+        self.settings = settings
+
+class Settings:
+    def __init__(self, db_connection_string):
+        self.db_connection_string = db_connection_string
+
+from rodi import ServiceCollection
+
+services = ServiceCollection()
+
+# configuring services...
+services.add_instance(Settings("whatever/connection/string"))
+services.add_exact_transient(Foo)
+
+# building the provider
+provider = services.build_provider()
+
+# obtaining instances of services:
+foo = provider.get(Foo)
+
+assert isinstance(foo, Foo)
+assert isinstance(foo.settings, Settings)
+```
