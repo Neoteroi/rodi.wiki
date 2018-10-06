@@ -60,4 +60,4 @@ Registers service by factory and optionally return type. This method is used int
 # ServiceProvider methods
 
 ### get(type)
-Returns a service of given type (by type name or class).
+Returns a service of given type, by type name or class.
