@@ -57,7 +57,27 @@ Registers service by base, concrete types and life style. This method is used in
 ### register_factory(factory, _optional_ return_type)
 Registers service by factory and optionally return type. This method is used internally by other methods involving factories.
 
+### __&#95;&#95;contains&#95;&#95;__(self, item)
+Returns true if a given type or type name is configured in the service configuration, false otherwise.
+
+```python
+services.add_transient(IFoo, MemoryFoo)
+
+assert IFoo in services  # OK, because IFoo is configured
+```
+
 # ServiceProvider methods
 
 ### get(type)
 Returns a service of given type, by type name or class.
+
+### __&#95;&#95;contains&#95;&#95;__(self, item)
+Returns true if a given type or type name is handled by the service provider, false otherwise.
+
+```python
+services.add_transient(IFoo, MemoryFoo)
+
+provider = services.build_provider()
+
+assert IFoo in provider  # OK, because IFoo is configured
+```
