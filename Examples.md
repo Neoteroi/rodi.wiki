@@ -92,3 +92,6 @@ foo = provider.get(Foo)
 assert isinstance(foo, Foo)
 assert isinstance(foo.settings, Settings)
 ```
+
+## More examples in tests code
+Please look at [tests code, for more examples](https://github.com/RobertoPrevato/rodi/blob/master/rodi/tests/test_services.py).
