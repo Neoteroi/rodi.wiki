@@ -1,7 +1,9 @@
-`rodi` supports service resolution by name and by aliases.
+`rodi` supports service resolution by name and by aliases, in the following example a service `UsingAlias` is properly resolved, by explicitly defined aliases `example` and `settings`.
 
 ```python
-services = arrange_cats_example()
+from rodi import ServiceCollection
+
+services = ServiceCollection()
 
 class UsingAlias:
 
