@@ -35,6 +35,7 @@ class GetCatRequestHandler:
         self.repo = cats_repository
 ```
 
+---
 `rodi` configuration to obtain instances of `GetCatRequestHandler` would look like this:
 
 ```python
