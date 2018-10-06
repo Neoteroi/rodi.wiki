@@ -67,3 +67,6 @@ It is possible to disable aliases, using `strict` mode when instantiating a Serv
 ```python
 services = ServiceCollection(strict=True)
 ```
+
+## Options
+![Usage option](https://raw.githubusercontent.com/RobertoPrevato/rodi/master/documentation/rodi-design-taste.png "Usage option")
