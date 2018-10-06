@@ -42,7 +42,7 @@ def ufo_factory(provider):
 
 services.add_singleton_by_factory(ufo_factory, Ufo)  # fine, because the type is specified
 
-services.add_singleton_by_factory(ufo_factory)  # raises exception because the type need to be specified
+services.add_singleton_by_factory(ufo_factory)  # raises exception because the type must be specified
 ```
 
 ### add_transient_by_factory(base_type, _optional_ concrete_type)
