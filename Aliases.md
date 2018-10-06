@@ -1,6 +1,6 @@
-![Usage option](https://raw.githubusercontent.com/RobertoPrevato/rodi/master/documentation/rodi-design-taste.png "Usage option")
-
 `rodi` supports service resolution by name and by aliases, in the following example a service `UsingAlias` is properly resolved, by explicitly defined aliases `example` and `settings`.
+
+![Usage option](https://raw.githubusercontent.com/RobertoPrevato/rodi/master/documentation/rodi-design-taste.png "Usage option")
 
 ```python
 from rodi import ServiceCollection
