@@ -45,6 +45,14 @@ assert isinstance(u.settings, ServiceSettings)
 ## Automatically generated aliases
 When registering services, aliases are inferred by type name. Such aliases are used when type hints are missing from constructors (__&#95;&#95;init&#95;&#95;__ methods). If aliases are ambiguous, because they can refer to more than one type, an exception is thrown when building a service provider.
 
+**Example of inferred aliases:**
+|    Type name    |                      Aliases                       |
+| --------------- | -------------------------------------------------- |
+| CatsRepository  | cats_repository, CatsRepository, catsrepository    |
+| ICatsRepository | icats_repository, ICatsRepository, icatsrepository |
+| HTTPContext     | http_context, HTTPContext, httpcontext             |
+| Foo             | foo, Foo                                           |
+
 ## Disabling aliases
 It is possible to disable aliases, using `strict` mode when instantiating a ServiceCollection:
 
