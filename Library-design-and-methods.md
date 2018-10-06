@@ -4,7 +4,7 @@ For this reason, services are first registered inside an instance of _ServiceCol
 
 ![Classes](https://github.com/RobertoPrevato/rodi/blob/master/documentation/classes.png "Classes")
 
-# Services can be registered using the following methods:
+# ServiceCollection methods
 
 ## add_instance(instance, _optional_ declared_type)
 Registers an exact instance (singleton), optionally specifying a declared type. If the type is not specified, the type of the instance is used.
