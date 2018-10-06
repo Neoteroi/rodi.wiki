@@ -68,10 +68,13 @@ class Foo:
     def __init__(self, settings):
         self.settings = settings
 
+
 class Settings:
     def __init__(self, db_connection_string):
         self.db_connection_string = db_connection_string
 
+
+# in some other module..
 from rodi import ServiceCollection
 
 services = ServiceCollection()
