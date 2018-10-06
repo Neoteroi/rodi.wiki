@@ -3,7 +3,6 @@
 ```python
 from rodi import ServiceCollection
 
-services = ServiceCollection()
 
 class UsingAlias:
 
@@ -11,16 +10,21 @@ class UsingAlias:
         self.example = example
         self.settings = settings
 
+
 class Foo:
 
     def __init__(self):
         pass
+
 
 class ServiceSettings:
 
     def __init__(self, setting_one, setting_two):
         self.setting_one = setting_one
         self.setting_two = setting_two
+
+
+services = ServiceCollection()
 
 services.add_exact_transient(UsingAlias)
 services.add_exact_transient(Foo)
