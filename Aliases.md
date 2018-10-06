@@ -1,3 +1,5 @@
+![Usage option](https://raw.githubusercontent.com/RobertoPrevato/rodi/master/documentation/rodi-design-taste.png "Usage option")
+
 `rodi` supports service resolution by name and by aliases, in the following example a service `UsingAlias` is properly resolved, by explicitly defined aliases `example` and `settings`.
 
 ```python
@@ -67,6 +69,3 @@ It is possible to disable aliases, using `strict` mode when instantiating a Serv
 ```python
 services = ServiceCollection(strict=True)
 ```
-
-## Options
-![Usage option](https://raw.githubusercontent.com/RobertoPrevato/rodi/master/documentation/rodi-design-taste.png "Usage option")
