@@ -40,19 +40,19 @@ class GetCatRequestHandler:
 
 ```python
 # (imports omitted...)
-from rodi import ServiceCollection
+from rodi import Container
 
-services = ServiceCollection()
+container = Container()
 
-# configuring services...
-services.add_transient(ICatsRepository, InMemoryCatsRepository)
-services.add_exact_transient(GetCatRequestHandler)
+# configuring container...
+container.add_transient(ICatsRepository, InMemoryCatsRepository)
+container.add_exact_transient(GetCatRequestHandler)
 
 # building the provider
-provider = services.build_provider()
+services = container.build_provider()
 
-# obtaining instances of services:
-get_cat_handler = provider.get(GetCatRequestHandler)
+# obtaining instances of container:
+get_cat_handler = services.get(GetCatRequestHandler)
 
 assert isinstance(get_cat_handler, GetCatRequestHandler)
 assert isinstance(get_cat_handler.repo, InMemoryCatsRepository)
@@ -75,23 +75,23 @@ class Settings:
 
 
 # in some other module..
-from rodi import ServiceCollection
+from rodi import Container
 
-services = ServiceCollection()
+container = Container()
 
-# configuring services...
-services.add_instance(Settings("whatever/connection/string"))
-services.add_exact_transient(Foo)
+# configuring container...
+container.add_instance(Settings("whatever/connection/string"))
+container.add_exact_transient(Foo)
 
 # building the provider
-provider = services.build_provider()
+services = container.build_provider()
 
-# obtaining instances of services:
-foo = provider.get(Foo)
+# obtaining instances of container:
+foo = services.get(Foo)
 
 assert isinstance(foo, Foo)
 assert isinstance(foo.settings, Settings)
 ```
 
 ## More examples in tests code
-Please look at [tests code, for more examples](https://github.com/RobertoPrevato/rodi/blob/master/rodi/tests/test_services.py).
+Please look at [tests code, for more examples](https://github.com/RobertoPrevato/rodi/blob/master/rodi/tests/test_container.py).

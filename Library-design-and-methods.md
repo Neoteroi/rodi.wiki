@@ -1,10 +1,10 @@
 `rodi` works by inspecting __&#95;&#95;init&#95;&#95;__ methods **once** at runtime, to generate functions that return instances of desired types. Validation steps, for example to detect circular dependencies or missing services, are done when building these functions, so additional validation is not needed when activating services.
 
-For this reason, services are first registered inside an instance of _ServiceCollection_ class, which implements a method _build&#95;provider()_ that returns an instance of _ServiceProvider_. The service provider is then used to obtain desired services by type or name. Inspection and validation steps are done only when creating an instance of service provider.
+For this reason, services are first registered inside an instance of _Container_ class, which implements a method _build&#95;provider()_ that returns an instance of _Services_. The service provider is then used to obtain desired services by type or name. Inspection and validation steps are done only when creating an instance of service provider.
 
 ![Classes](https://github.com/RobertoPrevato/rodi/blob/master/documentation/classes.png "Classes")
 
-# ServiceCollection methods
+# Container methods
 
 ### add_instance(instance, _optional_ declared_type)
 Registers an exact instance (singleton), optionally specifying a declared type. If the type is not specified, the type of the instance is used.
@@ -66,7 +66,7 @@ services.add_transient(IFoo, MemoryFoo)
 assert IFoo in services  # OK, because IFoo is configured
 ```
 
-# ServiceProvider methods
+# Services methods
 
 ### get(type)
 Returns a service of given type, by type name or class.

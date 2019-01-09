@@ -3,7 +3,7 @@
 ![Usage option](https://raw.githubusercontent.com/RobertoPrevato/rodi/master/documentation/rodi-design-taste.png "Usage option")
 
 ```python
-from rodi import ServiceCollection
+from rodi import Container
 
 
 class UsingAlias:
@@ -19,33 +19,33 @@ class Foo:
         pass
 
 
-class ServiceSettings:
+class containerettings:
 
     def __init__(self, setting_one, setting_two):
         self.setting_one = setting_one
         self.setting_two = setting_two
 
 
-services = ServiceCollection()
+container = Container()
 
-services.add_exact_transient(UsingAlias)
-services.add_exact_transient(Foo)
-services.add_instance(ServiceSettings('aaa', 'bbb'))
+container.add_exact_transient(UsingAlias)
+container.add_exact_transient(Foo)
+container.add_instance(containerettings('aaa', 'bbb'))
 
 # arrange an exact alias for UsingAlias class init parameter:
-services.add_alias('example', Foo)
-services.add_alias('settings', ServiceSettings)
+container.add_alias('example', Foo)
+container.add_alias('settings', containerettings)
 
-provider = services.build_provider()
-u = provider.get(UsingAlias)
+services = container.build_provider()
+u = services.get(UsingAlias)
 
 assert isinstance(u, UsingAlias)
 assert isinstance(u.example, Foo)
-assert isinstance(u.settings, ServiceSettings)
+assert isinstance(u.settings, containerettings)
 ```
 
 ## Automatically generated aliases
-When registering services, aliases are inferred by type name. Such aliases are used when type hints are missing from constructors (__&#95;&#95;init&#95;&#95;__ methods). If aliases are ambiguous, because they can refer to more than one type, an exception is thrown when building a service provider.
+When registering container, aliases are inferred by type name. Such aliases are used when type hints are missing from constructors (__&#95;&#95;init&#95;&#95;__ methods). If aliases are ambiguous, because they can refer to more than one type, an exception is thrown when building a service services.
 
 **Example of inferred aliases:**
 
@@ -60,12 +60,12 @@ When registering services, aliases are inferred by type name. Such aliases are u
 `rodi` also supports to define exact aliases, that take precedence over inferred ones.
 
 ```python
-services.set_alias('example', ExampleType)
+container.set_alias('example', ExampleType)
 ```
 
 ## Disabling aliases
-It is possible to disable aliases, using `strict` mode when instantiating a ServiceCollection:
+It is possible to disable aliases, using `strict` mode when instantiating a Container:
 
 ```python
-services = ServiceCollection(strict=True)
+container = Container(strict=True)
 ```
