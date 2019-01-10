@@ -77,9 +77,6 @@ Returns a service of given type, by type name or class (dictionary notation).
 ### set(type, value)
 Adds a singleton to the map of services. This method exists to make an instance of `Services` compatible with a regular dictionary.
 
-### __&#95;&#95;getitem&#95;&#95;__(self, item)
-Returns a service of given type, by type name or class, with dictionary notation.
-
 ### __&#95;&#95;setitem&#95;&#95;__(self, item, value)
 Adds a singleton to the map of services, with dictionary notation. This method exists to make an instance of `Services` compatible with a regular dictionary.
 
