@@ -94,4 +94,4 @@ assert isinstance(foo.settings, Settings)
 ```
 
 ## More examples in tests code
-Please look at [tests code, for more examples](https://github.com/RobertoPrevato/rodi/blob/master/rodi/tests/test_services.py).
+Please look at [tests code, for more examples](https://github.com/RobertoPrevato/rodi/blob/master/tests/test_services.py).
