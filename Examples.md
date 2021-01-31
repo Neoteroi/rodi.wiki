@@ -1,3 +1,62 @@
+# Type resolution by class annotations
+Note how class annotations are used in the example below to define dependencies between services. `rodi` can resolve dependencies by class annotations: `db_settings: DatabaseSettings` in the `PostgresCatsRepository` type, and `cats_repository: ICatsRepository` in `GetCatRequestHandler`:
+
+```python
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+
+from rodi import Container
+
+
+# domain object:
+class Cat:
+    def __init__(self, name):
+        self.name = name
+
+
+# abstract interface
+class ICatsRepository(ABC):
+    @abstractmethod
+    def get_by_id(self, _id) -> Cat:
+        pass
+
+
+@dataclass
+class DatabaseSettings:
+    connection_string: str
+
+
+class PostgresCatsRepository(ICatsRepository):
+    db_settings: DatabaseSettings
+
+    def get_by_id(self, _id) -> Cat:
+        # TODO: implement logic to use a connection to the db
+        return Cat("...")
+
+
+class GetCatRequestHandler:
+    cats_repository: ICatsRepository
+
+    def get_cat(self, _id):
+        cat = self.cats_repository.get_by_id(_id)
+        return cat
+
+
+container = Container()
+container.add_instance(DatabaseSettings(connection_string="<YOUR_CONNECTION_STRING>"))
+container.add_transient(ICatsRepository, PostgresCatsRepository)
+container.add_exact_transient(GetCatRequestHandler)
+provider = container.build_provider()
+
+cats_repo = provider.get(ICatsRepository)
+assert isinstance(cats_repo, PostgresCatsRepository)
+assert isinstance(cats_repo.db_settings, DatabaseSettings)
+
+get_cat_handler = provider.get(GetCatRequestHandler)
+assert isinstance(get_cat_handler, GetCatRequestHandler)
+assert isinstance(get_cat_handler.cats_repository, PostgresCatsRepository)
+```
+
 # Type resolution by type hints inside constructors
 Consider the example below:
 
