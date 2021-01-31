@@ -19,7 +19,7 @@ class Foo:
         pass
 
 
-class containerettings:
+class ContainerSettings:
 
     def __init__(self, setting_one, setting_two):
         self.setting_one = setting_one
@@ -30,18 +30,18 @@ container = Container()
 
 container.add_exact_transient(UsingAlias)
 container.add_exact_transient(Foo)
-container.add_instance(containerettings('aaa', 'bbb'))
+container.add_instance(ContainerSettings('aaa', 'bbb'))
 
 # arrange an exact alias for UsingAlias class init parameter:
 container.add_alias('example', Foo)
-container.add_alias('settings', containerettings)
+container.add_alias('settings', ContainerSettings)
 
 services = container.build_provider()
 u = services.get(UsingAlias)
 
 assert isinstance(u, UsingAlias)
 assert isinstance(u.example, Foo)
-assert isinstance(u.settings, containerettings)
+assert isinstance(u.settings, ContainerSettings)
 ```
 
 ## Automatically generated aliases
