@@ -1,4 +1,6 @@
 # Type resolution by class annotations
+_new in version 1.1.0 :star:_
+
 Note how class annotations are used in the example below to define dependencies between services. `rodi` can resolve dependencies by class annotations: `db_settings: DatabaseSettings` in the `PostgresCatsRepository` type, and `cats_repository: ICatsRepository` in `GetCatRequestHandler`:
 
 ```python
