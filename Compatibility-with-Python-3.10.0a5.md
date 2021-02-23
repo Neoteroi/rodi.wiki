@@ -1,0 +1,5 @@
+Version 1.1.1 adds compatibility with [Python 3.10.0a5](https://www.python.org/downloads/release/python-3100a5/), which is still in development. Python 3.10 will introduce some breaking changes when it comes to runtime inspections over type annotations.
+
+At the time of this writing, a bug in [Python 3.10.0a5](https://bugs.python.org/issue42904) creates complications when handling classes defined in a local namespace. This issue is mitigated in `rodi 1.1.1` with the use of a decorator that can store globals and locals for classes that require injected services and factories.
+
+See the examples in [tests](https://github.com/Neoteroi/rodi/blob/master/tests/test_services.py) to see how the `@inject()` decorator is used in such cases. The decorator should be necessary only when using locally defined classes and factories.
