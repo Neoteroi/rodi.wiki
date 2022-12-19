@@ -2,8 +2,6 @@
 
 For this reason, services are first registered inside an instance of _Container_ class, which implements a method _build&#95;provider()_ that returns an instance of _Services_. The service provider is then used to obtain desired services by type or name. Inspection and validation steps are done only when creating an instance of service provider.
 
-![Classes](https://github.com/RobertoPrevato/rodi/blob/master/documentation/classes.png "Classes")
-
 # Container methods
 
 ### add_instance(instance, _optional_ declared_type)
